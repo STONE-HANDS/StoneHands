@@ -807,9 +807,7 @@ $("setExp").addEventListener("click",()=>{
 });
 $("setReset").addEventListener("click",()=>{
   if(confirm(t("st_resetQ"))){done=[];LOG=[];GRIP=[];save("sh_done",done);save("sh_log",LOG);save("sh_grip",GRIP);toast(t("st_resetOk"));}
-});
-
-/* ---- Нижняя панель ---- */
+}
 function refresh(){
   if(curScreen==="home"||curScreen==="preview")renderHome();
   else if(curScreen==="search")renderSearch();
@@ -822,9 +820,7 @@ document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",(
   else if(k==="progress"){show("progress");renderProgress();}
   else if(k==="settings"){show("settings");applyAll();}
 }));
-
-/* ---- Напоминание ---- */
-function checkReminder(){
+unction checkReminder(){
   if(!SET.rem)return;
   const n=new Date(),k=key(n);
   if((pad(n.getHours())+":"+pad(n.getMinutes()))<SET.remTime)return;
@@ -834,9 +830,7 @@ function checkReminder(){
   try{if("Notification" in window&&Notification.permission==="granted"){new Notification("STONE HANDS",{body:t("remMsg")});return;}}catch(e){}
   toast(t("remMsg"));
 }
-setInterval(checkReminder,30000);
-
-/* ---- Установка как приложение ---- */
+setInterval(checkReminder,3000) 
 try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");}catch(e){}
 
 applyAll();
@@ -845,8 +839,7 @@ checkReminder();
 </script>
 </body>
 </html>
-{
-  "name": "STONE HANDS",
+{  "name": "STONE HANDS",
   "short_name": "STONE HANDS",
   "description": "30 дней упражнений для рук",
   "start_url": "./",
